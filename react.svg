@@ -1,0 +1,43 @@
+import { useState } from "react";
+import Pergunta from "./components/Pergunta/Pergunta";
+import Opcao from "./components/Opcao/Opcao";
+import Resultado from "./components/Resultado/Resultado";
+
+import './App.css';
+
+export default function App(){
+    const [totalVotos, setTotalVotos] = useState(0);
+    const [votou, setVotou] = useState(false);
+
+    function enviarVoto(opcao){
+        fetch("http://localhost:3000/votos",{
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({opcao})
+        })
+        .then(()=>{ 
+            setVotou(true);
+            setTotalVotos((atual)=> atual + 1 )
+        })
+        .catch(()=> alert('Erro ao enviar voto'))
+    }
+    return(
+
+        <div className="container-app">
+
+            <h1 className="titulo">Enquete Interativa</h1>
+
+            <Pergunta texto= "Qual tecnologia você gostaria de aprender?"/>
+
+
+            <Opcao texto="React" onVotar={()=> enviarVoto("React")}/>
+            <Opcao texto="Node.js" onVotar={()=> enviarVoto("Node.js")}/>
+            <Opcao texto="JavaScript" onVotar={()=> enviarVoto("JavaScript")}/>
+
+            <Resultado total={totalVotos}  obrigado={votou} />
+
+
+
+        </div>
+    )
+}

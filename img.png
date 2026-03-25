@@ -1,0 +1,37 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  
+}
+/* ------------------------------------------------------ */
+/* CONTAINER PRINCIPAL                                    */
+/* ------------------------------------------------------ */
+.container-app {
+  width: 100%;  
+  background-color: rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  padding-bottom: 50px;
+}
+
+.titulo{
+  color: #fff;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  padding-top: 50px;
+}
+
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
